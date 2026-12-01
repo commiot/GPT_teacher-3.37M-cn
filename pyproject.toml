@@ -51,6 +51,17 @@ notebook = [
 Homepage = "https://github.com/helloworldtang/GPT_teacher-3.37M-cn"
 Repository = "https://github.com/helloworldtang/GPT_teacher-3.37M-cn"
 
+# Windows 上 PyPI 的 torch 只有 CPU 版，改用 PyTorch 官方 cu124 索引以支持 NVIDIA GPU；macOS/Linux 仍走 PyPI
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform == 'win32'" },
+]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["core*", "train*", "distill*", "decision*"]
